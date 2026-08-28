@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Styles ─────────────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar Styling ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cdcdcd;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ababab;
+}
+
+/* ── Masonry Layout ──────────────────────────────────────────────────── */
+.masonry-grid {
+  column-gap: 16px;
+  column-count: 2;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 768px) {
+  .masonry-grid {
+    column-count: 4;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 5;
+  }
+}
+
+@media (min-width: 1280px) {
+  .masonry-grid {
+    column-count: 6;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+
+/* ── Pin Card Hover Effects ──────────────────────────────────────────── */
+.pin-card {
+  transition: transform 0.15s ease-out;
+}
+
+.pin-card:hover {
+  transform: scale(1.01);
+}
+
+.pin-card .pin-overlay {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.pin-card:hover .pin-overlay {
+  opacity: 1;
+}
+
+/* ── Image Loading ───────────────────────────────────────────────────── */
+.img-loading {
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+
+.img-loaded {
+  opacity: 1;
+}
+
+/* ── Skeleton Shimmer ────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e2e2e2 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Modal Backdrop ──────────────────────────────────────────────────── */
+.modal-backdrop {
+  animation: backdropFadeIn 0.2s ease-out forwards;
+}
+
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Bottom Mobile Nav ───────────────────────────────────────────────── */
+.mobile-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── Focus styles ────────────────────────────────────────────────────── */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(230, 0, 35, 0.3);
+}
+
+button:focus-visible {
+  outline: 2px solid #E60023;
+  outline-offset: 2px;
+}
+
+/* ── Custom utilities ────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

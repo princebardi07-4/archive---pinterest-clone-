@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Background Document -->
+  <path d="M20 18C20 13.5817 23.5817 10 28 10H64L84 30V82C84 86.4183 80.4183 90 76 90H28C23.5817 90 20 86.4183 20 82V18Z" fill="#1C2740"/>
+  <!-- Folded Corner -->
+  <path d="M64 10V26C64 28.2091 65.7909 30 68 30H84L64 10Z" fill="#2E3C5B"/>
+  
+  <!-- Framed Photo -->
+  <g transform="rotate(-3 46 54)">
+    <rect x="28" y="38" width="36" height="28" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="31" y="41" width="30" height="20" rx="1.5" fill="#2A3E60"/>
+    <circle cx="37" cy="46" r="2.5" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M31 59L38 51L45 57L54 48L61 59H31Z" fill="#445D85"/>
+    <path d="M39 59L45 54L52 59H39Z" fill="#637C9F" opacity="0.8"/>
+  </g>
+
+  <!-- Stamp Circle with Checkmark -->
+  <circle cx="68" cy="70" r="17" fill="#1C2740"/>
+  <circle cx="68" cy="70" r="16" stroke="#BD4534" stroke-width="3.5" fill="none"/>
+  <circle cx="68" cy="70" r="11.5" stroke="#BD4534" stroke-width="1.5" fill="none" stroke-dasharray="3 2" opacity="0.6"/>
+  <path d="M62 69.5L66.5 74.5L75 64.5" stroke="#BD4534" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
