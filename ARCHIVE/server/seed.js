@@ -63,47 +63,44 @@ async function seed() {
   console.log(`✓ Created ${boardData.length} boards`);
 
   // ── Pins ────────────────────────────────────────────────────────────
-  // Using picsum.photos with different dimensions for varied masonry heights
   const pinData = [
-    { title: 'Golden Hour in the Mountains', desc: 'The last rays of sunlight painting the peaks', w: 800, h: 1200, tags: ['photography','nature','mountains','landscape'], owner: 0, board: 0 },
-    { title: 'Misty Forest Path', desc: 'A trail disappearing into morning fog', w: 800, h: 600, tags: ['photography','nature','forest','moody'], owner: 0, board: 0 },
-    { title: 'Urban Geometry', desc: 'Lines and shapes in modern architecture', w: 800, h: 1000, tags: ['architecture','urban','geometry','minimal'], owner: 0, board: 1 },
-    { title: 'Concrete Dreams', desc: 'Brutalist architecture at its finest', w: 800, h: 800, tags: ['architecture','brutalism','concrete','design'], owner: 0, board: 1 },
-    { title: 'Scandinavian Living Room', desc: 'Clean lines, warm woods, perfect light', w: 800, h: 1100, tags: ['interior','scandinavian','minimal','home'], owner: 1, board: 2 },
-    { title: 'Cozy Reading Nook', desc: 'The perfect spot for a rainy afternoon', w: 800, h: 900, tags: ['interior','cozy','reading','home'], owner: 1, board: 2 },
-    { title: 'Japanese Minimalism', desc: 'Wabi-sabi inspired interior design', w: 800, h: 1300, tags: ['interior','japanese','minimal','zen'], owner: 1, board: 3 },
-    { title: 'White Space', desc: 'When negative space becomes the design', w: 800, h: 700, tags: ['design','minimal','white','clean'], owner: 1, board: 3 },
-    { title: 'Neon Dreams', desc: 'Cyberpunk-inspired digital art', w: 800, h: 1200, tags: ['art','digital','neon','cyberpunk'], owner: 2, board: 4 },
-    { title: 'Abstract Flow', desc: 'Organic shapes in digital medium', w: 800, h: 800, tags: ['art','abstract','digital','flow'], owner: 2, board: 4 },
-    { title: 'Gradient Study #7', desc: 'Exploring color transitions', w: 800, h: 1000, tags: ['design','gradient','color','study'], owner: 2, board: 5 },
-    { title: 'Sunset Palette', desc: 'Colors inspired by California sunsets', w: 800, h: 600, tags: ['color','sunset','palette','warm'], owner: 2, board: 5 },
-    { title: 'Artisan Sourdough', desc: 'Perfectly scored, perfectly baked', w: 800, h: 1100, tags: ['food','bread','artisan','baking'], owner: 3, board: 6 },
-    { title: 'Berry Tart Perfection', desc: 'Fresh berries on vanilla custard', w: 800, h: 900, tags: ['food','dessert','berries','baking'], owner: 3, board: 6 },
-    { title: 'Matcha Latte Art', desc: 'The perfect green canvas', w: 800, h: 800, tags: ['food','matcha','coffee','art'], owner: 3, board: 7 },
-    { title: 'Ocean Aerial View', desc: 'Turquoise waters from above', w: 800, h: 1200, tags: ['photography','ocean','aerial','blue'], owner: 4, board: 8 },
-    { title: 'Desert Dunes', desc: 'Sand ripples stretching to the horizon', w: 800, h: 700, tags: ['photography','desert','landscape','sand'], owner: 4, board: 8 },
-    { title: 'Cherry Blossom Season', desc: 'Spring in full bloom in Kyoto', w: 800, h: 1300, tags: ['photography','japan','spring','flowers'], owner: 4, board: 8 },
-    { title: 'Modern Ceramics', desc: 'Handmade pottery with contemporary design', w: 800, h: 1000, tags: ['design','ceramics','handmade','craft'], owner: 1, board: 3 },
-    { title: 'Studio Setup', desc: 'My creative workspace', w: 800, h: 600, tags: ['workspace','studio','creative','setup'], owner: 2, board: 4 },
-    { title: 'Northern Lights', desc: 'Aurora borealis dancing over Iceland', w: 800, h: 1200, tags: ['photography','aurora','iceland','night'], owner: 0, board: 0 },
-    { title: 'Vintage Film Camera', desc: 'The beauty of analog photography', w: 800, h: 800, tags: ['photography','vintage','film','camera'], owner: 0, board: 0 },
-    { title: 'Tropical Greenhouse', desc: 'Urban jungle vibes', w: 800, h: 1100, tags: ['plants','greenhouse','tropical','green'], owner: 1, board: 2 },
-    { title: 'Ramen Bowl', desc: 'Rich tonkotsu broth with all the toppings', w: 800, h: 900, tags: ['food','ramen','japanese','soup'], owner: 3, board: 7 },
-    { title: 'Street Mural', desc: 'Vibrant street art in Melbourne', w: 800, h: 1400, tags: ['art','street','mural','urban'], owner: 2, board: 4 },
-    { title: 'Marble Texture', desc: 'Natural stone patterns', w: 800, h: 800, tags: ['texture','marble','natural','stone'], owner: 1, board: 3 },
-    { title: 'Wildflower Meadow', desc: 'A sea of colors in summer', w: 800, h: 700, tags: ['nature','flowers','meadow','summer'], owner: 0, board: 0 },
-    { title: 'Coffee Table Book Stack', desc: 'Curated collection of art books', w: 800, h: 1000, tags: ['books','coffee','table','design'], owner: 1, board: 2 },
-    { title: 'Geometric Pattern', desc: 'Islamic-inspired geometric design', w: 800, h: 800, tags: ['design','geometric','pattern','islamic'], owner: 2, board: 5 },
-    { title: 'Autumn Forest', desc: 'Fall foliage in all its glory', w: 800, h: 1200, tags: ['nature','autumn','forest','foliage'], owner: 0, board: 0 },
-    { title: 'Sushi Platter', desc: 'Omakase-style presentation', w: 800, h: 600, tags: ['food','sushi','japanese','platter'], owner: 3, board: 6 },
-    { title: 'Cloud Formations', desc: 'Dramatic skies and cloud patterns', w: 800, h: 900, tags: ['photography','clouds','sky','dramatic'], owner: 4, board: 8 },
+    { title: 'Golden Hour in the Mountains', desc: 'The last rays of sunlight painting the peaks', w: 800, h: 1200, tags: ['photography','nature','mountains','landscape'], owner: 0, board: 0, image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Misty Forest Path', desc: 'A trail disappearing into morning fog', w: 800, h: 600, tags: ['photography','nature','forest','moody'], owner: 0, board: 0, image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Urban Geometry', desc: 'Lines and shapes in modern architecture', w: 800, h: 1000, tags: ['architecture','urban','geometry','minimal'], owner: 0, board: 1, image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Concrete Dreams', desc: 'Brutalist architecture at its finest', w: 800, h: 800, tags: ['architecture','brutalism','concrete','design'], owner: 0, board: 1, image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Scandinavian Living Room', desc: 'Clean lines, warm woods, perfect light', w: 800, h: 1100, tags: ['interior','scandinavian','minimal','home'], owner: 1, board: 2, image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Cozy Reading Nook', desc: 'The perfect spot for a rainy afternoon', w: 800, h: 900, tags: ['interior','cozy','reading','home'], owner: 1, board: 2, image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Japanese Minimalism', desc: 'Wabi-sabi inspired interior design', w: 800, h: 1300, tags: ['interior','japanese','minimal','zen'], owner: 1, board: 3, image: 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80' },
+    { title: 'White Space', desc: 'When negative space becomes the design', w: 800, h: 700, tags: ['design','minimal','white','clean'], owner: 1, board: 3, image: 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Neon Dreams', desc: 'Cyberpunk-inspired digital art', w: 800, h: 1200, tags: ['art','digital','neon','cyberpunk'], owner: 2, board: 4, image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Abstract Flow', desc: 'Organic shapes in digital medium', w: 800, h: 800, tags: ['art','abstract','digital','flow'], owner: 2, board: 4, image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Gradient Study #7', desc: 'Exploring color transitions', w: 800, h: 1000, tags: ['design','gradient','color','study'], owner: 2, board: 5, image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Sunset Palette', desc: 'Colors inspired by California sunsets', w: 800, h: 600, tags: ['color','sunset','palette','warm'], owner: 2, board: 5, image: 'https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Artisan Sourdough', desc: 'Perfectly scored, perfectly baked', w: 800, h: 1100, tags: ['food','bread','artisan','baking'], owner: 3, board: 6, image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Berry Tart Perfection', desc: 'Fresh berries on vanilla custard', w: 800, h: 900, tags: ['food','dessert','berries','baking'], owner: 3, board: 6, image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Matcha Latte Art', desc: 'The perfect green canvas', w: 800, h: 800, tags: ['food','matcha','coffee','art'], owner: 3, board: 7, image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Ocean Aerial View', desc: 'Turquoise waters from above', w: 800, h: 1200, tags: ['photography','ocean','aerial','blue'], owner: 4, board: 8, image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Desert Dunes', desc: 'Sand ripples stretching to the horizon', w: 800, h: 700, tags: ['photography','desert','landscape','sand'], owner: 4, board: 8, image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Cherry Blossom Season', desc: 'Spring in full bloom in Kyoto', w: 800, h: 1300, tags: ['photography','japan','spring','flowers'], owner: 4, board: 8, image: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Modern Ceramics', desc: 'Handmade pottery with contemporary design', w: 800, h: 1000, tags: ['design','ceramics','handmade','craft'], owner: 1, board: 3, image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Studio Setup', desc: 'My creative workspace', w: 800, h: 600, tags: ['workspace','studio','creative','setup'], owner: 2, board: 4, image: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Northern Lights', desc: 'Aurora borealis dancing over Iceland', w: 800, h: 1200, tags: ['photography','aurora','iceland','night'], owner: 0, board: 0, image: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Vintage Film Camera', desc: 'The beauty of analog photography', w: 800, h: 800, tags: ['photography','vintage','film','camera'], owner: 0, board: 0, image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Tropical Greenhouse', desc: 'Urban jungle vibes', w: 800, h: 1100, tags: ['plants','greenhouse','tropical','green'], owner: 1, board: 2, image: 'https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Ramen Bowl', desc: 'Rich tonkotsu broth with all the toppings', w: 800, h: 900, tags: ['food','ramen','japanese','soup'], owner: 3, board: 7, image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Street Mural', desc: 'Vibrant street art in Melbourne', w: 800, h: 1400, tags: ['art','street','mural','urban'], owner: 2, board: 4, image: 'https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Marble Texture', desc: 'Natural stone patterns', w: 800, h: 800, tags: ['texture','marble','natural','stone'], owner: 1, board: 3, image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Wildflower Meadow', desc: 'A sea of colors in summer', w: 800, h: 700, tags: ['nature','flowers','meadow','summer'], owner: 0, board: 0, image: 'https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Coffee Table Book Stack', desc: 'Curated collection of art books', w: 800, h: 1000, tags: ['books','coffee','table','design'], owner: 1, board: 2, image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Geometric Pattern', desc: 'Islamic-inspired geometric design', w: 800, h: 800, tags: ['design','geometric','pattern','islamic'], owner: 2, board: 5, image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Autumn Forest', desc: 'Fall foliage in all its glory', w: 800, h: 1200, tags: ['nature','autumn','forest','foliage'], owner: 0, board: 0, image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Sushi Platter', desc: 'Omakase-style presentation', w: 800, h: 600, tags: ['food','sushi','japanese','platter'], owner: 3, board: 6, image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Cloud Formations', desc: 'Dramatic skies and cloud patterns', w: 800, h: 900, tags: ['photography','clouds','sky','dramatic'], owner: 4, board: 8, image: 'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=800&q=80' },
   ];
 
   for (let i = 0; i < pinData.length; i++) {
     const p = pinData[i];
-    // Use picsum with unique IDs so each image is different
-    const imageId = 100 + i;
-    const imageUrl = `https://picsum.photos/id/${imageId}/${p.w}/${p.h}`;
+    const imageUrl = p.image;
 
     db.prepare(`
       INSERT INTO pins (image_url, title, description, owner_id, board_id, tags, width, height)

@@ -35,7 +35,10 @@ export default function PinCard({ pin, onSave }) {
               loading="lazy"
               onLoad={() => setImageLoaded(true)}
               onError={(e) => {
-                e.target.src = `https://picsum.photos/seed/${pin.id}/400/500`;
+                if (!e.target.dataset.failed) {
+                  e.target.dataset.failed = 'true';
+                  e.target.src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80';
+                }
                 setImageLoaded(true);
               }}
             />

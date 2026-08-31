@@ -2,6 +2,7 @@
   "name": "archive-server",
   "version": "1.0.0",
   "description": "ARCHIVE - Pinterest-style image board API",
+  "packageManager": "npm@10.9.0",
   "main": "index.js",
   "type": "module",
   "scripts": {

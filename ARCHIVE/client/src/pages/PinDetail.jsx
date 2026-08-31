@@ -147,6 +147,12 @@ export default function PinDetail({ onOpenSaveModal }) {
             src={pin.image_url}
             alt={pin.title || 'Pin image'}
             className="w-full max-h-[75vh] object-contain rounded-pin shadow-sm"
+            onError={(e) => {
+              if (!e.target.dataset.failed) {
+                e.target.dataset.failed = 'true';
+                e.target.src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80';
+              }
+            }}
           />
         </div>
 
